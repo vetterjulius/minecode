@@ -87,6 +87,10 @@ export const RawContractSchema = z.object({
                       unique: z.boolean().optional(),
                       primaryKey: z.boolean().optional(),
                       indexed: z.boolean().optional(),
+                      enum: z
+                        .array(z.string().min(1))
+                        .min(2, 'An enum needs at least two values')
+                        .optional(),
                     })
                     .strict()
                 )
@@ -375,6 +379,7 @@ export function normalizeContract(raw: any): Contract {
               ...(f.unique && { unique: true }),
               ...(f.primaryKey && { primaryKey: true }),
               ...(f.indexed && { indexed: true }),
+              ...(f.enum && { enum: f.enum }),
             })) ?? [],
           description: ent.description ?? '',
           ...(ent.access && { access: ent.access }),

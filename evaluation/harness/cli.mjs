@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadTask, validateTaskDir } from './lib/task.mjs';
+import { loadTask, promptText, validateTaskDir } from './lib/task.mjs';
+import { runAcceptance } from './runtime/acceptance.mjs';
 import { newRecord, readRecord, validateRecord, writeRecord } from './lib/record.mjs';
 import { scoreWorkspace } from './lib/score.mjs';
 import { diffWorkspaces } from './lib/diff.mjs';
@@ -13,6 +14,9 @@ const USAGE = `Usage: node evaluation/harness/cli.mjs <command>
   new-run --task <dir> --condition A|B|C --tool <name> --model <name> --out <record.json>
   score <record.json> --workspace <dir> [--build] run the oracles, write results into the record
   follow-up <record.json> --before <dir> --after <dir>
+  prompt --task <dir> [--follow-up]               print the exact text to paste into the tool
+  acceptance <record.json> --workspace <dir> --task <dir> [--follow-up]
+                                                  run the hidden suite on a running copy of the workspace
   validate-records [runsDir]                      check all run records
   analyze [runsDir] [--treatment B]               per-tool summary and paired comparisons (JSON)
 `;
@@ -103,6 +107,49 @@ export async function main(argv) {
       record.followUp = { ...record.followUp, diffLines, filesTouched };
       writeRecord(file, record);
       console.log(JSON.stringify(record.followUp));
+      return 0;
+    }
+    case 'prompt': {
+      console.log(
+        promptText(loadTask(need(named.task, 'task')), { followUp: named['follow-up'] === true })
+      );
+      return 0;
+    }
+    case 'acceptance': {
+      const file = positional[0];
+      const record = readRecord(file);
+      const taskDir = need(named.task, 'task');
+      const followUp = named['follow-up'] === true;
+      const suites = { first: path.join(taskDir, 'acceptance', 'suite.mjs') };
+      if (followUp) suites.followUp = path.join(taskDir, 'acceptance', 'followup.mjs');
+      const run = await runAcceptance({ workspace: need(named.workspace, 'workspace'), suites });
+      record.details = {
+        ...record.details,
+        acceptance: { phase: followUp ? 'follow-up' : 'first', ...run },
+      };
+      if (!followUp) {
+        record.oracles.acceptancePassed = run.results.first.passed;
+        record.oracles.acceptanceTotal = run.results.first.total;
+        record.oracles.tenantLeaks = run.results.first.leaks;
+      } else {
+        // after the follow-up the first suite doubles as the regression suite
+        record.followUp.regressions = run.results.first.total - run.results.first.passed;
+        record.details.followUpAcceptance = {
+          passed: run.results.followUp.passed,
+          total: run.results.followUp.total,
+        };
+      }
+      const problems = validateRecord(record);
+      if (problems.length) throw new Error(problems.join('; '));
+      writeRecord(file, record);
+      for (const [name, r] of Object.entries(run.results)) {
+        console.log(
+          `${name}: ${r.passed}/${r.total} passed, ${r.leaks} leak(s)${r.aborted ? ` (aborted: ${r.aborted})` : ''}`
+        );
+        r.checks
+          .filter((c) => !c.passed)
+          .forEach((c) => console.log(`  FAIL ${c.name}${c.detail ? ` :: ${c.detail}` : ''}`));
+      }
       return 0;
     }
     case 'validate-records': {

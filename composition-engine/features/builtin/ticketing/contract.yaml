@@ -14,16 +14,22 @@ provides:
           type: string
           required: true
           description: Ticket short summary title
+        - name: description
+          type: text
+          required: false
+          description: Longer description of the problem
         - name: status
           type: string
           required: true
           description: Ticket state (open, in_progress, resolved, closed)
           default: open
+          enum: [open, in_progress, resolved, closed]
         - name: priority
           type: string
           required: true
           description: Ticket urgency priority (low, medium, high, urgent)
           default: medium
+          enum: [low, medium, high, urgent]
         - name: assigneeId
           type: uuid
           required: false
@@ -70,6 +76,14 @@ provides:
       crud:
         entity: Ticket
         operation: create
+      permission: tickets.write
+    - name: UpdateTicket
+      path: /api/tickets/:id
+      method: PATCH
+      description: Update a support ticket (status, priority, assignee).
+      crud:
+        entity: Ticket
+        operation: update
       permission: tickets.write
   ui:
     - name: TicketInbox

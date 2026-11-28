@@ -89,7 +89,7 @@ Open:
 1. Which free-tier tools are stable enough to include (quota, model transparency, ability to run commands).
 2. Whether a second stack adapter exists before the main study (external validity).
 3. Venue and timeline, once the pilot shows whether effects are large enough.
-4. Who reviews the tasks independently.
+4. Who reviews the tasks independently (two pilot tasks exist with `review.md` pending).
 
 ## 10. Dependencies on engineering work
 

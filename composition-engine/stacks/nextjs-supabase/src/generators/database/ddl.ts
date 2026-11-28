@@ -44,6 +44,10 @@ export function columnDefinition(
   if (singlePk) parts.push('PRIMARY KEY');
   if (field.required || isPrimaryKey(field, entity.fields)) parts.push('NOT NULL');
   if (field.unique) parts.push('UNIQUE');
+  if (field.enum) {
+    const values = field.enum.map((v) => `'${v.replace(/'/g, "''")}'`).join(', ');
+    parts.push(`CHECK (${quote(columnName(field.name))} IN (${values}))`);
+  }
   const def = defaultClause(field);
   if (def) parts.push(def);
   const ref = referenceClause(field, entities);

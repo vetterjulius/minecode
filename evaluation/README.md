@@ -58,4 +58,13 @@ What it cannot do: sign-up, token refresh and storage need the full stack. Where
 MINECODE_EVAL_APP=composition-engine/examples/ai-workspace pnpm vitest run evaluation/tests/runtime.test.ts
 ```
 
-Not implemented yet and recorded as `null` (not measured): `tenantLeaks` and the acceptance counts. They need the hidden acceptance suite of a task, which talks to a running application; the runtime above is the foundation for that suite, but the suite format and the generic leak probe are still to be designed. Until tasks exist, these fields must not be filled by hand.
+## Acceptance suites and tasks
+
+Each task directory (`evaluation/tasks/<id>/`) holds `task.yaml` (requirement, a fixed HTTP `interface` the hidden suite relies on, follow-up, limits), `review.md` (independent review status) and a hidden `acceptance/` folder with `suite.mjs` (first version) and `followup.mjs` (follow-up). Suites are black-box over HTTP: they receive a context with `user(name)`, `request(actor, method, path, body)` and `check(name, passed, { leak, detail })`. Checks tagged `leak` count towards `tenantLeaks`; tag a check only when its probe actually ran, otherwise a missing precondition would be miscounted.
+
+```
+pnpm eval prompt <task> [--follow-up]                       # the exact text to paste into the tool
+pnpm eval acceptance <record.json> --workspace <dir> --task <task dir> [--follow-up]
+```
+
+Pilot tasks: `t01-support-desk` (in catalog) and `t02-team-polls` (near catalog). Their review is pending: no independent reviewer has checked them for bias towards Minecode's feature names yet, so results from them are pilot data only. Known interface limit of t02: it offers no way to add a teammate, so only single-member and cross-team checks are possible.

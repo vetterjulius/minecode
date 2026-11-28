@@ -278,6 +278,8 @@ export interface TicketRow {
   id: string;
   /** Ticket short summary title */
   title: string;
+  /** Longer description of the problem */
+  description?: string | null;
   /** Ticket state (open, in_progress, resolved, closed) */
   status: string;
   /** Ticket urgency priority (low, medium, high, urgent) */

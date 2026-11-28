@@ -17,7 +17,7 @@ function crudError(error: unknown) {
   return NextResponse.json({ success: false, error: message }, { status });
 }
 
-type ColumnKind = 'string' | 'number' | 'boolean' | 'json';
+type ColumnKind = 'string' | 'number' | 'boolean' | 'json' | string[];
 
 function checkBody(
   body: unknown,
@@ -37,6 +37,12 @@ function checkBody(
   for (const [key, kind] of Object.entries(allowed)) {
     const value = record[key];
     if (value === undefined || value === null || kind === 'json') continue;
+    if (Array.isArray(kind)) {
+      if (typeof value !== 'string' || !kind.includes(value)) {
+        return `Field ${key} must be one of: ${kind.join(', ')}`;
+      }
+      continue;
+    }
     if (typeof value !== kind) return `Field ${key} must be a ${kind}`;
   }
   return null;

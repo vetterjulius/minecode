@@ -413,3 +413,14 @@ describe('multi-column unique constraints', () => {
     expect(() => validateSchemaPlan([pair([['leftId', 'leftId']])])).toThrow(/repeats a field/);
   });
 });
+
+describe('enum fields', () => {
+  test('test_BuildCreateTable_EnumField_EmitsCheckConstraint', () => {
+    const e = entity('Ticket', [
+      ID,
+      { name: 'status', type: 'string', required: true, default: 'open', enum: ['open', "it's"] },
+    ]);
+    const sql = buildCreateTable(e, new Map());
+    expect(sql).toContain(`CHECK ("status" IN ('open', 'it''s'))`);
+  });
+});

@@ -22,7 +22,7 @@ export const CRUD_ERROR_HELPER = `function crudError(error: unknown) {
 `;
 
 /** Checks a request body against the entity's writable columns. Returns an error message or null. */
-export const CRUD_BODY_HELPER = `type ColumnKind = 'string' | 'number' | 'boolean' | 'json';
+export const CRUD_BODY_HELPER = `type ColumnKind = 'string' | 'number' | 'boolean' | 'json' | string[];
 
 function checkBody(
   body: unknown,
@@ -42,6 +42,12 @@ function checkBody(
   for (const [key, kind] of Object.entries(allowed)) {
     const value = record[key];
     if (value === undefined || value === null || kind === 'json') continue;
+    if (Array.isArray(kind)) {
+      if (typeof value !== 'string' || !kind.includes(value)) {
+        return \`Field \${key} must be one of: \${kind.join(', ')}\`;
+      }
+      continue;
+    }
     if (typeof value !== kind) return \`Field \${key} must be a \${kind}\`;
   }
   return null;
@@ -56,9 +62,11 @@ export interface CrudHandler {
   usesExtensions: boolean;
 }
 
-function kindOf(field: EntityField): 'string' | 'number' | 'boolean' | 'json' {
+function kindOf(field: EntityField): string {
+  if (field.enum) return `[${field.enum.map((v) => `'${v}'`).join(', ')}]`;
   const ts = resolveFieldType(field.type, field.name).ts;
-  return ts === 'number' || ts === 'boolean' ? ts : ts === 'unknown' ? 'json' : 'string';
+  const kind = ts === 'number' || ts === 'boolean' ? ts : ts === 'unknown' ? 'json' : 'string';
+  return `'${kind}'`;
 }
 
 function listOrder(entity: DatabaseArtifact): { column: string; ascending: boolean } {
@@ -112,7 +120,7 @@ function isWritable(field: EntityField): boolean {
 
 function buildCreate(entity: DatabaseArtifact): string {
   const writable = entity.fields.filter(isWritable);
-  const allowed = writable.map((f) => `    ${columnName(f.name)}: '${kindOf(f)}',`).join('\n');
+  const allowed = writable.map((f) => `    ${columnName(f.name)}: ${kindOf(f)},`).join('\n');
   const required = writable
     .filter((f) => f.required && f.default === undefined)
     .map((f) => `'${columnName(f.name)}'`)
@@ -205,7 +213,7 @@ function buildUpdate(api: ApiArtifact, entity: DatabaseArtifact): string {
   const param = idParamOf(api);
   const pk = new Set(primaryKeyFields(entity.fields).map((f) => f.name));
   const writable = entity.fields.filter((f) => isWritable(f) && !pk.has(f.name));
-  const allowed = writable.map((f) => `        ${columnName(f.name)}: '${kindOf(f)}',`).join('\n');
+  const allowed = writable.map((f) => `        ${columnName(f.name)}: ${kindOf(f)},`).join('\n');
   return `export async function PATCH(
   ${PARAMS_ARG(param)}
 ) {

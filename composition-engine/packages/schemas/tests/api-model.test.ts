@@ -61,6 +61,24 @@ describe('api entries', () => {
   });
 });
 
+describe('field enum', () => {
+  const yaml = (values: string) => `
+provides:
+  entities:
+    - name: Item
+      fields:
+        - { name: id, type: uuid }
+        - { name: state, type: string, enum: ${values} }
+`;
+  test('test_ParseContractYaml_Enum_IsKept', () => {
+    const field = parseContractYaml(yaml('[a, b]')).provides!.entities![0].fields[1];
+    expect(field.enum).toEqual(['a', 'b']);
+  });
+  test('test_ParseContractYaml_SingleValueEnum_IsRejected', () => {
+    expect(() => parseContractYaml(yaml('[a]'))).toThrow(/at least two values/);
+  });
+});
+
 describe('entity unique constraints', () => {
   const entityYaml = (unique: string) => `
 provides:

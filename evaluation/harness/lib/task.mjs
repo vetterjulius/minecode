@@ -31,7 +31,7 @@ export function validateTaskObject(task, dir = '') {
       `id '${task?.id}' must match directory name '${path.basename(dir)}'`
     );
   need(TIERS.includes(task?.tier), `tier must be one of ${TIERS.join(', ')}`);
-  for (const key of ['requirement', 'followUp']) {
+  for (const key of ['requirement', 'interface', 'followUp']) {
     need(
       typeof task?.[key] === 'string' && task[key].trim().length >= 20,
       `${key} must be a text of at least 20 characters`
@@ -58,9 +58,20 @@ export function validateTaskDir(dir) {
   const problems = validateTaskObject(loadYaml(fs.readFileSync(file, 'utf8')), dir);
   if (!fs.existsSync(path.join(dir, 'review.md')))
     problems.push('review.md (independent review) is missing');
-  if (!fs.existsSync(path.join(dir, 'acceptance')))
-    problems.push('acceptance/ (hidden suite) is missing');
+  for (const f of ['suite.mjs', 'followup.mjs']) {
+    if (!fs.existsSync(path.join(dir, 'acceptance', f)))
+      problems.push(`acceptance/${f} is missing`);
+  }
   return problems;
+}
+
+/**
+ * The exact text an operator pastes into the tool: requirement and the HTTP interface the hidden
+ * suite relies on (so every condition is scored against the same, explicit contract). The
+ * follow-up text is given separately, after the first version was accepted.
+ */
+export function promptText(task, { followUp = false } = {}) {
+  return followUp ? task.followUp.trim() : `${task.requirement.trim()}\n\n${task.interface.trim()}`;
 }
 
 export function loadTask(dir) {

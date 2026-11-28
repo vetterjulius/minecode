@@ -20,6 +20,8 @@ import { bootstrapMeanCI, pairedComparison, wilcoxonSignedRank } from '../harnes
 import { analyzeRecords } from '../harness/lib/analyze.mjs';
 // @ts-expect-error plain ESM modules without type declarations
 import { scoreWorkspace } from '../harness/lib/score.mjs';
+// @ts-expect-error untyped harness module
+import { createContext } from '../harness/runtime/acceptance.mjs';
 
 function workspace(files: Record<string, string>): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-eval-'));
@@ -145,16 +147,36 @@ describe('run records', () => {
   });
 });
 
+describe('acceptance context', () => {
+  const plane = { createUser: async () => ({ cookie: 'c' }) };
+  test('test_Check_StringOptions_BecomeDetail', () => {
+    const ctx = createContext({ plane, base: 'http://x' });
+    ctx.check('a', 1, 'why');
+    expect(ctx.checks[0]).toEqual({ name: 'a', passed: true, leak: false, detail: 'why' });
+  });
+  test('test_Check_LeakTagAndLongDetail_AreKeptAndTruncated', () => {
+    const ctx = createContext({ plane, base: 'http://x' });
+    ctx.check('b', false, { leak: true, detail: 'x'.repeat(500) });
+    expect(ctx.checks[0].leak).toBe(true);
+    expect(ctx.checks[0].passed).toBe(false);
+    expect(ctx.checks[0].detail).toHaveLength(300);
+  });
+});
+
 describe('task validation', () => {
   const ok = {
     id: 't01',
     tier: 'in-catalog',
     requirement: 'A small team needs to track support tickets for several customers.',
+    interface: 'POST /api/tickets creates a ticket and returns it as JSON.',
     followUp: 'Customers should also be able to attach files to a ticket.',
     limits: { turns: 10, minutes: 60 },
   };
   test('test_ValidateTask_Valid_NoProblems', () => {
     expect(validateTaskObject(ok)).toEqual([]);
+  });
+  test('test_ValidateTask_MissingInterface_IsRejected', () => {
+    expect(validateTaskObject({ ...ok, interface: undefined }).join()).toMatch(/interface/);
   });
   test('test_ValidateTask_MinecodeVocabulary_IsRejected', () => {
     const problems = validateTaskObject({

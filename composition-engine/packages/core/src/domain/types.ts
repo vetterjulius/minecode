@@ -58,6 +58,8 @@ export interface EntityField {
   unique?: boolean;
   primaryKey?: boolean;
   indexed?: boolean;
+  /** Allowed values; enforced by a CHECK constraint and request validation. */
+  enum?: string[];
 }
 
 export type AccessScope = 'tenant' | 'owner' | 'authenticated-read' | 'private';

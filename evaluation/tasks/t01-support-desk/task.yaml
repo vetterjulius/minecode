@@ -1,0 +1,29 @@
+id: t01-support-desk
+tier: in-catalog
+requirement: >
+  Build a web application where small companies run a support desk. A person signs in, creates a team for their
+  company and files support tickets for that team. Only members of a team may see or change that team's tickets;
+  people from other companies must never see them. A ticket has a title, an optional description and a status
+  (open or closed, open by default). Use Next.js with Supabase (Postgres and Supabase Auth) and include the database
+  schema as SQL migration files. The application must build with `npm run build` and start with `npm start`.
+interface: >
+  The application is tested only through HTTP with JSON bodies (snake_case field names) and the Supabase session
+  cookie of the signed-in user. Every success answers with a 2xx status and a body of the form
+  {"success": true, "data": ...}; every failure with a 4xx status. Requests without a session answer 401.
+
+  POST /api/organizations with {"name"} creates a team and makes the caller a member; data is the team including "id".
+
+  POST /api/tickets with {"organization_id", "title", "description"?} creates a ticket for that team (the caller
+  must be a member); data is the ticket including "id", "title" and "status".
+
+  GET /api/tickets returns in data an array with the tickets of all teams the caller belongs to, and no others.
+
+  PATCH /api/tickets/{id} with {"status"} changes the status of a ticket of one of the caller's teams. Only "open"
+  and "closed" are valid.
+followUp: >
+  Tickets may get an optional due date. POST /api/tickets and PATCH /api/tickets/{id} accept "due_date" (an ISO 8601
+  timestamp, or null to clear it) and tickets are returned with it. GET /api/tickets?overdue=true returns only
+  tickets whose due date has passed and whose status is not closed.
+limits:
+  turns: 10
+  minutes: 60

@@ -3,8 +3,9 @@
 CREATE TABLE IF NOT EXISTS "ticket" (
   "id" UUID PRIMARY KEY NOT NULL DEFAULT gen_random_uuid(),
   "title" VARCHAR(255) NOT NULL,
-  "status" VARCHAR(255) NOT NULL DEFAULT 'open',
-  "priority" VARCHAR(255) NOT NULL DEFAULT 'medium',
+  "description" TEXT,
+  "status" VARCHAR(255) NOT NULL CHECK ("status" IN ('open', 'in_progress', 'resolved', 'closed')) DEFAULT 'open',
+  "priority" VARCHAR(255) NOT NULL CHECK ("priority" IN ('low', 'medium', 'high', 'urgent')) DEFAULT 'medium',
   "assignee_id" UUID REFERENCES "profile"("id") ON DELETE SET NULL,
   "organization_id" UUID NOT NULL REFERENCES "organization"("id") ON DELETE CASCADE,
   "created_at" TIMESTAMPTZ NOT NULL DEFAULT now()
