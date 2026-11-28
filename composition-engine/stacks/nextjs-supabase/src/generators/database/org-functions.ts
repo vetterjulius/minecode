@@ -123,13 +123,9 @@ BEGIN
   IF caller_email IS DISTINCT FROM lower(invite."email") THEN
     RAISE EXCEPTION 'Invitation was issued for a different email address' USING ERRCODE = '42501';
   END IF;
-${roleCheck}  -- Memberships have no composite unique key yet, so guard against joining twice explicitly.
-  INSERT INTO public."membership" ("organization_id", "user_id", "role")
-  SELECT invite."organization_id", auth.uid(), invite."role"
-  WHERE NOT EXISTS (
-    SELECT 1 FROM public."membership"
-    WHERE "organization_id" = invite."organization_id" AND "user_id" = auth.uid()
-  );
+${roleCheck}  INSERT INTO public."membership" ("organization_id", "user_id", "role")
+  VALUES (invite."organization_id", auth.uid(), invite."role")
+  ON CONFLICT ("organization_id", "user_id") DO NOTHING;
   UPDATE public."invitation" SET "accepted_at" = now() WHERE "id" = invite."id";
   SELECT * INTO result FROM public."membership"
     WHERE "organization_id" = invite."organization_id" AND "user_id" = auth.uid();

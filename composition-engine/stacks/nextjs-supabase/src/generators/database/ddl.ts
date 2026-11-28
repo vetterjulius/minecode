@@ -1,4 +1,4 @@
-import { DatabaseArtifact, EntityField } from '@minecode/core';
+import { DatabaseArtifact, EntityField, canonicalUnique } from '@minecode/core';
 import { SchemaGenerationError } from './errors.js';
 import { resolveFieldType } from './field-types.js';
 import { columnName, quote, tableName } from './naming.js';
@@ -99,6 +99,9 @@ export function buildCreateTable(
   const pk = primaryKeyFields(entity.fields);
   if (pk.length > 1) {
     lines.push(`  PRIMARY KEY (${pk.map((f) => quote(columnName(f.name))).join(', ')})`);
+  }
+  for (const group of canonicalUnique(entity.unique)) {
+    lines.push(`  UNIQUE (${group.map((f) => quote(columnName(f))).join(', ')})`);
   }
   const header = [`-- Entity: ${entity.entityName} (feature: ${entity.featureId})`];
   if (entity.description) header.push(`-- ${entity.description}`);

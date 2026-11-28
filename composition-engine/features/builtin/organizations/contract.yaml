@@ -56,6 +56,8 @@ provides:
           required: true
           description: Membership assignment timestamp
           generate: now
+      unique:
+        - [organizationId, userId]
       access:
         scope: tenant
         field: organizationId

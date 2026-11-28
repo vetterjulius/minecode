@@ -30,13 +30,9 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM public."role" WHERE "name" = invite."role") THEN
     RAISE EXCEPTION 'Invitation names an unknown role' USING ERRCODE = '22023';
   END IF;
-  -- Memberships have no composite unique key yet, so guard against joining twice explicitly.
   INSERT INTO public."membership" ("organization_id", "user_id", "role")
-  SELECT invite."organization_id", auth.uid(), invite."role"
-  WHERE NOT EXISTS (
-    SELECT 1 FROM public."membership"
-    WHERE "organization_id" = invite."organization_id" AND "user_id" = auth.uid()
-  );
+  VALUES (invite."organization_id", auth.uid(), invite."role")
+  ON CONFLICT ("organization_id", "user_id") DO NOTHING;
   UPDATE public."invitation" SET "accepted_at" = now() WHERE "id" = invite."id";
   SELECT * INTO result FROM public."membership"
     WHERE "organization_id" = invite."organization_id" AND "user_id" = auth.uid();

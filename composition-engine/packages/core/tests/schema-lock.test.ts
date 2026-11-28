@@ -110,3 +110,32 @@ describe('diffSnapshots', () => {
     ]);
   });
 });
+
+describe('unique constraints in snapshots', () => {
+  const pair = (unique?: string[][]) => ({
+    ...entity('Pair', [id, { name: 'a', type: 'uuid' }, { name: 'b', type: 'uuid' }]),
+    unique,
+  });
+
+  test('test_DiffSnapshots_SameConstraintWrittenDifferently_IsNoChange', () => {
+    const before = snap([pair([['a', 'b']])]);
+    const after = snap([pair([['b', 'a']])]);
+    expect(diffSnapshots(before, after).blocked).toEqual([]);
+  });
+
+  test('test_DiffSnapshots_ConstraintAddedToExistingEntity_IsBlocked', () => {
+    const diff = diffSnapshots(snap([pair()]), snap([pair([['a', 'b']])]));
+    expect(diff.blocked.map((b) => b.kind)).toEqual(['change-unique']);
+  });
+
+  test('test_DiffSnapshots_ConstraintRemoved_IsBlocked', () => {
+    const diff = diffSnapshots(snap([pair([['a', 'b']])]), snap([pair()]));
+    expect(diff.blocked.map((b) => b.kind)).toEqual(['change-unique']);
+  });
+
+  test('test_DiffSnapshots_NewEntityWithConstraint_IsAdditive', () => {
+    const diff = diffSnapshots(snap([]), snap([pair([['a', 'b']])]));
+    expect(diff.blocked).toEqual([]);
+    expect(diff.changes).toEqual([{ kind: 'add-entity', entity: 'Pair' }]);
+  });
+});

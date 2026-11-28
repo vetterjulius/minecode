@@ -87,6 +87,8 @@ export interface EntityDefinition {
   fields?: EntityField[];
   description?: string;
   access?: EntityAccess;
+  /** Multi-column unique constraints, each a list of at least two field names. */
+  unique?: string[][];
 }
 
 export interface EventDefinition {
@@ -175,6 +177,7 @@ export interface DatabaseArtifact {
   fields: EntityField[];
   description?: string;
   access?: EntityAccess;
+  unique?: string[][];
 }
 
 export interface ApiArtifact {
@@ -356,6 +359,8 @@ export interface SchemaSnapshot {
 export interface SnapshotEntity {
   fields: Record<string, Omit<EntityField, 'description' | 'name'>>;
   access?: EntityAccess;
+  /** Canonical form: columns sorted within each group, groups sorted. */
+  unique?: string[][];
 }
 
 export interface SchemaLock {

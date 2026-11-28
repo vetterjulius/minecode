@@ -265,3 +265,18 @@ Generated routes read credentials from the environment and answer 503 when one i
 `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`
 (plus optional `AI_PROVIDER`, `AI_MODEL`). Put them in `.env.local` of the app or in a shared `.env` in the project root
 (one level above the app); `next.config.mjs` loads the latter without overriding variables that are already set.
+
+### Multi-column unique constraints
+
+Besides `unique: true` on a field, an entity can declare groups of fields that must be unique together:
+
+```yaml
+- name: Membership
+  fields: [...]
+  unique:
+    - [organizationId, userId]
+```
+
+Each group lists at least two existing fields. The stack creates a table constraint; a violation through a generic
+endpoint answers 409. The constraint is part of the schema lock: it is emitted with the table, and adding or removing a
+group later on an existing entity is a blocked change because existing rows may violate it.

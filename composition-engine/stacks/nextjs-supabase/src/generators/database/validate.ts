@@ -128,11 +128,35 @@ function validateAccess(entity: DatabaseArtifact, byName: Map<string, DatabaseAr
   if (access.scope === 'owner') validateOwnerAccess(entity, access);
 }
 
+function validateUnique(entity: DatabaseArtifact): void {
+  const names = new Set(entity.fields.map((f) => f.name));
+  for (const group of entity.unique ?? []) {
+    if (group.length < 2) {
+      throw new SchemaGenerationError(
+        `Entity '${entity.entityName}': a unique group needs at least two fields (use 'unique: true' on a field for one)`
+      );
+    }
+    if (new Set(group).size !== group.length) {
+      throw new SchemaGenerationError(
+        `Entity '${entity.entityName}': unique group [${group.join(', ')}] repeats a field`
+      );
+    }
+    for (const field of group) {
+      if (!names.has(field)) {
+        throw new SchemaGenerationError(
+          `Entity '${entity.entityName}': unique group [${group.join(', ')}] names unknown field '${field}'`
+        );
+      }
+    }
+  }
+}
+
 export function validateSchemaPlan(entities: DatabaseArtifact[]): void {
   validateDuplicates(entities);
   const byName = new Map(entities.map((e) => [e.entityName, e]));
   for (const entity of entities) {
     validateFields(entity, byName);
+    validateUnique(entity);
   }
   for (const entity of entities) {
     validateAccess(entity, byName);

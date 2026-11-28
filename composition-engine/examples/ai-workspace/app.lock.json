@@ -485,7 +485,13 @@
           "permissions": {
             "read": "org.read"
           }
-        }
+        },
+        "unique": [
+          [
+            "organizationId",
+            "userId"
+          ]
+        ]
       },
       "Organization": {
         "fields": {
@@ -974,8 +980,8 @@
       "disk": "a5c536cea1586c7dd6c1e7bc5c761681fc29a8dbf536c406305f2577ee779521"
     },
     "supabase/migrations/20260101000012_create_membership.sql": {
-      "generated": "6a1f8ed3b99f07deac834ae5ed4e6f6d42447ed6597dafe31c1cae06c1aa44ac",
-      "disk": "6a1f8ed3b99f07deac834ae5ed4e6f6d42447ed6597dafe31c1cae06c1aa44ac"
+      "generated": "65fa0558291286f935e09f66175da42c3a80c6e8fca681bf5555f608c376540f",
+      "disk": "65fa0558291286f935e09f66175da42c3a80c6e8fca681bf5555f608c376540f"
     },
     "supabase/migrations/20260101000013_create_metric.sql": {
       "generated": "30ae232b1b50e1a2f4ff4b97133ea97a49c0277f67dcda4da1e4c89deb3b4941",
@@ -1034,8 +1040,8 @@
       "disk": "4d2f02b9f62cff9e31160fb8311bf39ae248553b1d69851c7ecc60e5c96b9d3a"
     },
     "supabase/migrations/20260101000027_invitation_function.sql": {
-      "generated": "dd33e1f3d07cad4a681665b4c2fd905dab5a4655232ea5170abb3c7f10aa6bce",
-      "disk": "dd33e1f3d07cad4a681665b4c2fd905dab5a4655232ea5170abb3c7f10aa6bce"
+      "generated": "ee02a9b29e3e222f633ee668f4c2cf8fad15cdc4839f8212c3197f629e060796",
+      "disk": "ee02a9b29e3e222f633ee668f4c2cf8fad15cdc4839f8212c3197f629e060796"
     },
     "supabase/migrations/20260101000028_rls_policies.sql": {
       "generated": "44dcfff4ce83ec239138931e0e9fbd99e2ca260246d340feb59792169754dccc",
@@ -1074,16 +1080,16 @@
       "disk": "5c725470dddd05da86f765947da8f0532515ae251f18b9a678b8f9b0271fd2c1"
     },
     "app/api/ai/chat/route.ts": {
-      "generated": "e3e7e33c4dfb6f0e4b681eb81dfd0662778fa4ecf5cd03f346ea2b1bacc75332",
-      "disk": "59c03fc786948570ea59045b98ae368cd8b64c643bccccabea0d116beafba885"
+      "generated": "e7925677626db983aecd4ba89ad6d18b5203778512aef93915f7efe95fb0c7f4",
+      "disk": "2e0e171eca22eee1d3749aa3f8f7810c013a4ce39b19301e923e0fa773565b84"
     },
     "app/api/analytics/metrics/route.ts": {
-      "generated": "e6edc5e10bb6a462fab9bdc4c583e80f05468f34fd1e6e0c777e1cb6db79e95a",
-      "disk": "96cbea2f5845341eaf6c6dc043f373151df2b995da52f980d5973cf1e99769bb"
+      "generated": "a7a2837de00b03880b7a9334dc5a58f1cf9b8f7f45431698903d51c4e0f2bb9f",
+      "disk": "dd9c499b66cf9509ca7720f8ea74f7ea77b1de33a649e84b50d9135ef044a58a"
     },
     "app/api/audit-logs/route.ts": {
-      "generated": "3ebbccbceff7f53c2c8b41d975ae35ae5b88c7c1f52afc65932b066b338754cb",
-      "disk": "a586be05a23f19709bdb79f3f3a0917bb8b2cef412f6bdb52629d8e037d2b6c7"
+      "generated": "e7a044a156c2f5a1c9263b764ce6cde074484c51fe3eadc20eb613b77428f8d3",
+      "disk": "455ec44f656fdcb4e8d080387dd4ccb34a2d3fd73fed4656d1295b3c95f6e10d"
     },
     "app/api/auth/login/route.ts": {
       "generated": "4144385bc563273fce02a437a056e30ee49af6241fbecd31b3b415202b460a69",
@@ -1106,20 +1112,20 @@
       "disk": "6b77d18cf37e95eca4679e691fe0694e4a0a091f987390528e64b309a4836895"
     },
     "app/api/feedback/route.ts": {
-      "generated": "36d1601b44a22feae346a543a17663e1094e6b2e50b5f55aff9716f1ab8a0f28",
-      "disk": "062989b1651198bfb417c9167e06b9b5caaba706fd3967a882190216afeac7f9"
+      "generated": "d9ed73c6a124b082a2b71bbc947b75bc546ece939ada6a526cd4053aedd0a610",
+      "disk": "cfa2ddf749d8e855687bfcafab6f6004cd7bc8e27f9908b263fa949c2216c9aa"
     },
     "app/api/documents/route.ts": {
-      "generated": "741464f601b7589d890503362aac3a03f070e974905a6731b281bbe58f87c68a",
-      "disk": "180c6df93e6449c0281139f7819586bfde569dafce3361fda429e6a4710881c2"
+      "generated": "799f651022d62d45870596bde2b681fdda2a416dc08d871e5c510319d655bae1",
+      "disk": "41c905efa14de983e4b434254f408dc0638154659d3437dfdb0f6414bf98baca"
     },
     "app/api/kb/articles/route.ts": {
-      "generated": "517064a36066097e0470e3d0475b0df4b6952ef1dced323732f46fcb0dd9720f",
-      "disk": "47ca4d1461ae27c2528ba13241e5e9f9a24b475766dc7bc2c387e767e11087ed"
+      "generated": "6a175c659362583fd8f6cbabdc904499f035a20761360fb926cfb2f42a8bc022",
+      "disk": "1140627ae245639c954a5d71ee62b527d562c49b640f0891852cc0cf3c8bef04"
     },
     "app/api/notifications/route.ts": {
-      "generated": "6f00a0f2f29b3a32395469e388d79dd4f1d68b0cb257095b97330871ea0d5d8b",
-      "disk": "d40e310b981caf4d666e6700b18d74a5334a56e52ab6fec2b1129d5667ceff2e"
+      "generated": "f6374a76541a9cf910a65211ddc28b75f8984ca89151ce27ab7491e24b9a0cc3",
+      "disk": "7a7cdb49477e3ad853bc3237b47d8947a827505c2b6850e15e91c9d9b9446ef6"
     },
     "app/api/notifications/send/route.ts": {
       "generated": "cb009c70237adb36707607db23de4f807eb2a65c28e09cd4960f69611cfb991d",
@@ -1130,28 +1136,28 @@
       "disk": "e76c55a1bdb3cbea1efb2afc9ccc64438d87ba930762344fdd38a7f8e880d7cb"
     },
     "app/api/organizations/route.ts": {
-      "generated": "7f4eeb07cd7c8b632c1a9e33112ecf44543cbffcdbccfb2bf3d7bb537fa18e35",
-      "disk": "63092d68e8208d927a9beacb68c1d563f5a4ea963a16290252324356422826d6"
+      "generated": "bf17e13b434d2fb2232dd9e7a853af5a6c9883dcb7bdf8759d150c04890787f4",
+      "disk": "618d649b232fa573426727003029c0a6c53c64c4568fc63467518112cbccfa95"
     },
     "app/api/organizations/invite/route.ts": {
       "generated": "4eea2071380ca5a3d355aa0d319fb536282623df556a64827ed85baad481ddd4",
       "disk": "00f51ef805b27692cc40d950c23ce3af962d1ee23043814987c64f60fdaa3304"
     },
     "app/api/projects/route.ts": {
-      "generated": "8171fdb3469e54dd026609a35177538258899b889390ccc4877c450fa4997ac1",
-      "disk": "fe41d15952597bbf72f9e99cac149d5dfb36b3b5fad992d662ccaf12da57b884"
+      "generated": "05816686b07ea324698af74d3e8e8269935558eb39a936db798718a2b1bca5f5",
+      "disk": "7fbbb5eb4312aefe18257f44881439b8227240556cc8077fb9102329897fb605"
     },
     "app/api/projects/[id]/route.ts": {
-      "generated": "a9aab7a10c4f8d357f45b5129ed7f9a7a7af5eecbb81f7a1994a968eebc47e8a",
-      "disk": "138662f83d82e9aedf6aefe0eb92185c6e892db6f56db823e08a4b8738c79519"
+      "generated": "32c578b93f3b826631305454c3c9c146067c68367ef5867e58d8f665ef6a9314",
+      "disk": "b1a0fbaff684b12a6515e801558593f47c8b942d14a27046ece5fe4e061dd6e9"
     },
     "app/api/rbac/member-role/route.ts": {
       "generated": "ae2b70a3bafa0592c96cd673bfe0adcb674db52f31e5b8d180cf747bae81622b",
       "disk": "c66bf7448c7940a891e4086337e8227d506cd50d969275eb1bc6f3e0941a9a4e"
     },
     "app/api/rbac/roles/route.ts": {
-      "generated": "9b38a562b3d506d00e6a58e5f43460309d4ffc4605af9cd8c2ae24339167b285",
-      "disk": "f03d984f63a8288916c6b5040ee5bd35dcf8da1a31be99ba64e123802a534b5a"
+      "generated": "6c78fb9dc4ba1a4869b112eb8312b447522cd2b0157e4e6ea1a14b011e3cf3b1",
+      "disk": "09d615646d68f3758e6611178fc62e3a75dfb398a1456dd87f2b7cd041aa0169"
     },
     "app/api/search/route.ts": {
       "generated": "063e8ae0fb94418c72e792f265833a868139b13b6115d827983ffb06c6626b17",
@@ -1162,28 +1168,28 @@
       "disk": "bcf15221d774fa6610148485f2fa3a0a7593b31398a81329be0a535a8df89e11"
     },
     "app/api/storage/files/route.ts": {
-      "generated": "d08da148e7d027d0c281563530c733dc9fe7ec51bff7881f052a0e645f2baea0",
-      "disk": "3ef046b29dbdb5b229e4cdaafba018f8d5a0b848006a3fafc17d962d7db25b20"
+      "generated": "93ba961b427ddf147be5b282298f892bc762fec19037ffd7dd6cee850a2c51bb",
+      "disk": "97a524ed68257f129ef14dd42e02c3ed79430a10661f9be74cc51c6a63b909a6"
     },
     "app/api/storage/upload/route.ts": {
       "generated": "2206fb6d42d3a4eac9b134e69eda43810dac162f97f65b074b074c4a1c4fcfdb",
       "disk": "0bb4f106d8051668b06335ee391fbd71d0d59cbfdb681478361003cd84c3d0da"
     },
     "app/api/tasks/route.ts": {
-      "generated": "5fd946c77cc83d86d6016301825012016b1c6dbb1a649cae7b7212ce04c6f621",
-      "disk": "fe75346269ca7b0f682caaac436143da4cb3e3e1e2335f17709a6ecd08f487e9"
+      "generated": "75a574e8d217228a7b80a147832b44d16b42448704043f6528a707bdd158cddc",
+      "disk": "a6c9fa7e544222aaed734cb489ef3aa783ac4a41ccebe2dd8e5ba25fa48777d5"
     },
     "app/api/tickets/route.ts": {
-      "generated": "ae230515cba2d6c6ecfcec128cf50f8cf2bd3326e82ff47a976479ef3cd1125c",
-      "disk": "133ca5f66766f3494f8710fb3c440a8f98a0b918813ea7b4e43d9c746dbbc221"
+      "generated": "d493db646dd391a7ca745b0f109cd03483abc021cd31ce1b3d576c8dfab762d0",
+      "disk": "bc41cd2bcc3b0500172cf134c89b1a3b20b5ef8ab7d81a2beefd6f6007003b7b"
     },
     "app/api/whiteboards/route.ts": {
-      "generated": "7f9d0f6528c2d4197a39393dec6d47acd0ba6c43d235269d0a2d95d62deff8de",
-      "disk": "26f60978ec44cff3a6f08783eafb4494d63e48898feb77ff84b99f539bd15a32"
+      "generated": "fda6cc3cba7490c4d835070f6315e2883933cce32e0749460366427a805993d3",
+      "disk": "278016d870ad41e14f87a99b6577a3cd1335c7b8fd6960c5a088e0ece5238dd9"
     },
     "app/api/workspaces/route.ts": {
-      "generated": "44f7271ccce1331caf71df72e9f1916a71149f9a403684939b90f3e5d9beffe0",
-      "disk": "b8c7b5da96638b9f93f3a9f17a657a15ae675ef46d869638b86d022805f5eb3a"
+      "generated": "1dca231fb8a8ca36f21299b95f9e8519b4785086a6302a9f472245c5feb9c045",
+      "disk": "1331938f18a590809c69441221221efabdda7854d2ae111dad63b0f941ce2449"
     },
     "app/ai/chat/page.tsx": {
       "generated": "c569e755516f59f26204fabe5479f4a4af7e73590b988bd4974719a2a73ffc6e",

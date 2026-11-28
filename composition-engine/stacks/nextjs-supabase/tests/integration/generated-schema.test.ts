@@ -412,6 +412,24 @@ describe('generated migrations on PostgreSQL', () => {
       await expect(accept(HANK, 'tok-old')).rejects.toThrow(/expired/);
     });
 
+    test('test_Membership_DuplicateOrganizationUserPair_IsRejectedByTheDatabase', async () => {
+      await expect(
+        db.exec(
+          `INSERT INTO membership (organization_id, user_id, role) VALUES ('${ORG}', '${GINA}', 'admin')`
+        )
+      ).rejects.toThrow(/duplicate key|unique/i);
+    });
+
+    test('test_AcceptInvitation_WhenAlreadyMember_KeepsExistingMembership', async () => {
+      await invite('tok-again', 'gina@example.com', '', 'admin');
+      const { rows } = await accept(GINA, 'tok-again');
+      expect(rows[0]).toMatchObject({ user_id: GINA, role: 'member' }); // not duplicated, not changed
+      const count = await db.query(
+        `SELECT count(*)::int AS n FROM membership WHERE organization_id = '${ORG}' AND user_id = '${GINA}'`
+      );
+      expect((count.rows[0] as { n: number }).n).toBe(1);
+    });
+
     test('test_AcceptInvitation_UnknownToken_IsRejected', async () => {
       await expect(accept(HANK, 'nope')).rejects.toThrow(/Invalid invitation/);
     });

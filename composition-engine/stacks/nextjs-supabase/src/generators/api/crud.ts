@@ -15,7 +15,8 @@ export const crudImports = (serverClientImport: string, extensionsImport?: strin
 export const CRUD_ERROR_HELPER = `function crudError(error: unknown) {
   const code = (error as { code?: string } | null)?.code;
   const message = error instanceof Error ? error.message : (error as { message?: string })?.message ?? String(error);
-  const status = code === '42501' ? 403 : 400;
+  // 42501: row level security or a permission check; 23505: unique constraint violated
+  const status = code === '42501' ? 403 : code === '23505' ? 409 : 400;
   return NextResponse.json({ success: false, error: message }, { status });
 }
 `;
