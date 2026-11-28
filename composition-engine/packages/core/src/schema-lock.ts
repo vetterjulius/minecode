@@ -8,7 +8,7 @@ export type SchemaChange =
   | { kind: 'config-changed' };
 
 export interface BlockedChange {
-  kind: 'remove-entity' | 'remove-field' | 'change-field' | 'unsafe-add-field';
+  kind: 'remove-entity' | 'remove-field' | 'change-field' | 'unsafe-add-field' | 'change-unique';
   entity: string;
   field?: string;
   reason: string;
@@ -36,6 +36,13 @@ export function stableJson(value: unknown): string {
   return JSON.stringify(sortDeep(value));
 }
 
+/** Same constraint however it was written: columns sorted within a group, groups sorted. */
+export function canonicalUnique(groups: string[][] | undefined): string[][] {
+  return (groups ?? [])
+    .map((g) => [...g].sort())
+    .sort((a, b) => a.join(',').localeCompare(b.join(',')));
+}
+
 export function createSnapshot(
   database: DatabaseArtifact[],
   permissions: { name: string }[],
@@ -50,7 +57,12 @@ export function createSnapshot(
       const { name, description, ...rest } = field;
       fields[name] = rest;
     }
-    entities[entity.entityName] = { fields, ...(entity.access ? { access: entity.access } : {}) };
+    const unique = canonicalUnique(entity.unique);
+    entities[entity.entityName] = {
+      fields,
+      ...(entity.access ? { access: entity.access } : {}),
+      ...(unique.length > 0 ? { unique } : {}),
+    };
   }
   return {
     entities,
@@ -112,6 +124,13 @@ export function diffSnapshots(previous: SchemaSnapshot, next: SchemaSnapshot): S
       } else {
         changes.push({ kind: 'add-field', entity: name, field });
       }
+    }
+    if (stableJson(canonicalUnique(before.unique)) !== stableJson(canonicalUnique(after.unique))) {
+      blocked.push({
+        kind: 'change-unique',
+        entity: name,
+        reason: `Unique constraints of '${name}' changed; adding or removing constraints on an existing table is not generated (existing rows may violate them)`,
+      });
     }
     if (stableJson(before.access) !== stableJson(after.access)) {
       changes.push({ kind: 'access-changed', entity: name });

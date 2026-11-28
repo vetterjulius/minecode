@@ -60,3 +60,25 @@ describe('api entries', () => {
     ).toThrow(SchemaValidationError);
   });
 });
+
+describe('entity unique constraints', () => {
+  const entityYaml = (unique: string) => `
+provides:
+  entities:
+    - name: Pair
+      fields:
+        - { name: id, type: uuid }
+        - { name: a, type: uuid }
+        - { name: b, type: uuid }
+      unique: ${unique}
+`;
+
+  test('test_ParseContractYaml_UniqueGroup_IsKept', () => {
+    const contract = parseContractYaml(entityYaml('[[a, b]]'));
+    expect(contract.provides!.entities![0].unique).toEqual([['a', 'b']]);
+  });
+
+  test('test_ParseContractYaml_SingleFieldGroup_IsRejected', () => {
+    expect(() => parseContractYaml(entityYaml('[[a]]'))).toThrow(/at least two fields/);
+  });
+});

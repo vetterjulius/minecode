@@ -159,6 +159,7 @@ export class Composer {
               fields: ent.fields || [],
               description: ent.description,
               access: ent.access,
+              unique: ent.unique,
             });
           }
         }

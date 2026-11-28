@@ -92,6 +92,11 @@ export const RawContractSchema = z.object({
                 )
                 .optional(),
               description: z.string().optional(),
+              unique: z
+                .array(
+                  z.array(z.string().min(1)).min(2, 'A unique group needs at least two fields')
+                )
+                .optional(),
               access: z
                 .object({
                   scope: z.enum(['tenant', 'owner', 'authenticated-read', 'private']),
@@ -373,6 +378,7 @@ export function normalizeContract(raw: any): Contract {
             })) ?? [],
           description: ent.description ?? '',
           ...(ent.access && { access: ent.access }),
+          ...(ent.unique && { unique: ent.unique }),
         };
       });
     }

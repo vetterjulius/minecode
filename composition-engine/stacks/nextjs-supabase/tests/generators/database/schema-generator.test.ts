@@ -391,3 +391,25 @@ describe('SupabaseDatabaseSubGenerator', () => {
     expect(generator.generate(plan)).toEqual(generator.generate(plan));
   });
 });
+
+describe('multi-column unique constraints', () => {
+  const pair = (unique: string[][]): DatabaseArtifact => ({
+    ...entity('Pair', [ID, { name: 'leftId', type: 'uuid' }, { name: 'rightId', type: 'uuid' }]),
+    unique,
+  });
+
+  test('test_BuildCreateTable_UniqueGroup_EmitsTableConstraintOnSnakeCaseColumns', () => {
+    const sql = buildCreateTable(pair([['rightId', 'leftId']]), new Map());
+    expect(sql).toContain('UNIQUE ("left_id", "right_id")');
+  });
+
+  test('test_ValidateSchemaPlan_UnknownFieldInUniqueGroup_Throws', () => {
+    expect(() => validateSchemaPlan([pair([['leftId', 'missing']])])).toThrow(
+      /unknown field 'missing'/
+    );
+  });
+
+  test('test_ValidateSchemaPlan_RepeatedFieldInUniqueGroup_Throws', () => {
+    expect(() => validateSchemaPlan([pair([['leftId', 'leftId']])])).toThrow(/repeats a field/);
+  });
+});

@@ -114,9 +114,9 @@ describe('generic crud routes', () => {
     expect(route).toContain("['title']");
   });
 
-  test('test_Generate_Create_MapsRowLevelSecurityViolationToForbidden', () => {
+  test('test_Generate_Create_MapsRlsViolationToForbiddenAndDuplicateToConflict', () => {
     const route = generate([create])['app/api/things/route.ts'];
-    expect(route).toContain("code === '42501' ? 403 : 400");
+    expect(route).toContain("code === '42501' ? 403 : code === '23505' ? 409 : 400");
   });
 
   test('test_Generate_Create_CallsExtensionHooksAroundInsert', () => {
