@@ -7,7 +7,7 @@ import { runMCPServer, server, registry } from '../src/main.js';
 import { Feature } from '@minecode/core';
 
 test('test_RunMCPServer_NoArguments_ReturnsMCPServerInfoAndLogs', () => {
-  const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+  const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   const result = runMCPServer();
   expect(result).toContain('Minecode MCP Server initialised.');
   expect(consoleSpy).toHaveBeenCalledWith(result);
