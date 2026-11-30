@@ -58,6 +58,8 @@ What it cannot do: sign-up, token refresh and storage need the full stack. Where
 MINECODE_EVAL_APP=composition-engine/examples/ai-workspace pnpm vitest run evaluation/tests/runtime.test.ts
 ```
 
+See [PILOT.md](PILOT.md) for the step-by-step pilot procedure.
+
 ## Acceptance suites and tasks
 
 Each task directory (`evaluation/tasks/<id>/`) holds `task.yaml` (requirement, a fixed HTTP `interface` the hidden suite relies on, follow-up, limits), `review.md` (independent review status) and a hidden `acceptance/` folder with `suite.mjs` (first version) and `followup.mjs` (follow-up). Suites are black-box over HTTP: they receive a context with `user(name)`, `request(actor, method, path, body)` and `check(name, passed, { leak, detail })`. Checks tagged `leak` count towards `tenantLeaks`; tag a check only when its probe actually ran, otherwise a missing precondition would be miscounted.
