@@ -689,7 +689,7 @@ async function startServer(): Promise<void> {
 
 export function runMCPServer(): string {
   const info = `Minecode MCP Server initialised.\nUsing: ${getGeneratorInfo()}`;
-  console.log(info);
+  console.error(info); // stdout carries the MCP protocol; logs must go to stderr;
 
   if (!process.env.VITEST) {
     startServer().catch((err) => {
