@@ -51,7 +51,9 @@ export interface Extensions {
     'Task.afterCreate'?: AfterCreateHook;
     'Task.beforeCreate'?: BeforeCreateHook;
     'Ticket.afterCreate'?: AfterCreateHook;
+    'Ticket.afterUpdate'?: AfterUpdateHook;
     'Ticket.beforeCreate'?: BeforeCreateHook;
+    'Ticket.beforeUpdate'?: BeforeUpdateHook;
     'WhiteboardSession.afterCreate'?: AfterCreateHook;
     'WhiteboardSession.beforeCreate'?: BeforeCreateHook;
     'Workspace.afterCreate'?: AfterCreateHook;

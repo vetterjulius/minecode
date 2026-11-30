@@ -211,6 +211,7 @@ Entities declared in `contract.yaml` are the single source of truth for the data
 | `generate`          | `uuid` (`gen_random_uuid()`), `now` (`now()`), `auth-user` (`auth.uid()`)                                                     |
 | `default`           | Literal default value                                                                                                         |
 | `unique`, `indexed` | `UNIQUE` constraint, secondary index. References and the access field are indexed automatically                               |
+| `enum`              | Allowed string values: a `CHECK` constraint plus a 400 from the generated endpoints (also an `enum` in OpenAPI)               |
 | `references`        | `{ entity, column?, onDelete? }` for another entity, or `{ external: 'auth.users', ... }` for a table outside the composition |
 
 ### Access rules

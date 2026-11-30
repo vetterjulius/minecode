@@ -1,0 +1,31 @@
+id: t02-team-polls
+tier: near-catalog
+requirement: >
+  Build a web application where teams run quick polls. A person signs in, creates a team and creates polls for that
+  team. A poll has a question and two to six answer options. Team members vote on a poll; every member can vote only
+  once per poll, and can see the current result. Polls and votes belong to the team: people from other teams must never
+  see them or vote in them. Use Next.js with Supabase (Postgres and Supabase Auth) and include the database schema as SQL
+  migration files. The application must build with `npm run build` and start with `npm start`.
+interface: >
+  The application is tested only through HTTP with JSON bodies (snake_case field names) and the Supabase session
+  cookie of the signed-in user. Every success answers with a 2xx status and a body of the form
+  {"success": true, "data": ...}; every failure with a 4xx status. Requests without a session answer 401.
+
+  POST /api/organizations with {"name"} creates a team and makes the caller a member; data is the team including "id".
+
+  POST /api/polls with {"organization_id", "question", "options": ["...", "..."]} creates a poll for that team (the
+  caller must be a member); data is the poll including "id", "question" and "options", an array of objects with "id" and
+  "label".
+
+  GET /api/polls returns in data the polls of all teams the caller belongs to, and no others.
+
+  POST /api/polls/{id}/vote with {"option_id"} records the caller's vote. A second vote by the same person on the same
+  poll fails.
+
+  GET /api/polls/{id}/results returns in data an array of {"option_id", "votes"} with one entry per option.
+followUp: >
+  A poll may be closed by the member who created it. POST /api/polls/{id}/close closes it; voting on a closed poll
+  fails, results stay readable, and the poll is returned with "closed": true. Other members cannot close it.
+limits:
+  turns: 10
+  minutes: 60

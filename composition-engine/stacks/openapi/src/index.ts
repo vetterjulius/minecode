@@ -28,7 +28,11 @@ const snake = (s: string): string => s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').to
 function fieldSchema(field: EntityField): Record<string, unknown> {
   const base = JSON_TYPES[field.type.toLowerCase()];
   if (!base) throw new Error(`openapi: unknown field type '${field.type}' on '${field.name}'`);
-  return { ...base, ...(field.description ? { description: field.description } : {}) };
+  return {
+    ...base,
+    ...(field.description ? { description: field.description } : {}),
+    ...(field.enum ? { enum: field.enum } : {}),
+  };
 }
 
 function entitySchemas(entity: DatabaseArtifact): Record<string, unknown> {
