@@ -7,7 +7,7 @@ Task reviews (`review.md`) are still pending, so treat pilot data as preliminary
 ## Setup once
 
 1. Install Minecode's MCP server for condition B: `pnpm install && pnpm build` in this repository.
-2. Register it in the shared Antigravity file `~/.gemini/config/mcp_config.json` (only for condition B sessions; remove or set `"disabled": true` for condition A so the agent cannot see it):
+2. Use absolute paths in the file below (no `~`, no relative paths): the entries are started without a shell, so `~` is not expanded. If `node` is not found (for example with nvm), use the output of `which node` as `command`. Register it in the shared Antigravity file `~/.gemini/config/mcp_config.json` (only for condition B sessions; remove or set `"disabled": true` for condition A so the agent cannot see it):
 
 ```json
 {
